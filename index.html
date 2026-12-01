@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taylor · 电商治理 / 跨境 Mentor / 教练学习者</title>
+<meta name="description" content="Taylor 的个人主页：字节电商治理（商品 / 商家 / 内容）、亚马逊跨境商家支持与 Mentor、ICF 教练实践、瑜伽与普拉提成长记录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238A5638'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' fill='%23FBF8F1' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3EEE3;
+    --paper:#FBF8F1;
+    --ink:#2C2822;
+    --muted:#6F6659;
+    --faint:#9A907F;
+    --line:#DCD2BF;
+    --accent:#8A5638;
+    --accent-soft:#EAD9C9;
+    --sage:#6E7A5B;
+    --serif:"Noto Serif SC", Georgia, "Songti SC", serif;
+    --sans:"Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    overflow-wrap:break-word;
+    word-break:break-word;
+  }
+  .wrap{max-width:760px;width:100%;margin:0 auto;padding:0 28px 80px}
+  .hero-grid > *,.timeline > *,.coaching-grid > *,.growth-list li > *,.tags{min-width:0}
+
+  /* ===== Nav ===== */
+  nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(243,238,227,.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{max-width:760px;margin:0 auto;padding:12px 28px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+  .nav-brand{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.02em;margin-right:auto}
+  nav a{color:var(--muted);text-decoration:none;font-size:13.5px;padding:2px 2px}
+  nav a:hover{color:var(--accent)}
+
+  /* ===== Hero ===== */
+  header.hero{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1fr 148px;gap:36px;align-items:center}
+  .avatar{
+    width:148px;height:148px;border-radius:50%;
+    background:var(--paper);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block}
+  .hero h1{font-family:var(--serif);font-size:42px;font-weight:700;letter-spacing:.01em;line-height:1.2}
+  .hero .role{font-family:var(--serif);font-size:18px;color:var(--accent);margin-top:10px;font-weight:500}
+  .hero .role-en{font-size:13px;color:var(--faint);margin-top:4px;letter-spacing:.02em;line-height:1.6}
+  .hero .status{margin-top:18px;font-size:14px;color:var(--muted);border-left:2px solid var(--accent-soft);padding-left:14px}
+  .hero .status p+p{margin-top:6px}
+  .cta-row{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-block;text-decoration:none;font-size:14px;padding:9px 20px;
+    border:1px solid var(--ink);color:var(--ink);border-radius:2px;
+  }
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+
+  /* ===== Sections ===== */
+  section{padding:40px 0 8px}
+  .sec-title{font-family:var(--serif);font-size:24px;font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  .sec-title .en{font-family:var(--sans);font-size:12px;color:var(--faint);font-weight:300;margin-left:10px;letter-spacing:.06em}
+  p.lead{margin-bottom:14px}
+  .muted{color:var(--muted)}
+  .placeholder{color:var(--faint);font-size:12.5px}
+
+  /* ===== About ===== */
+  .about-list{list-style:none}
+  .about-list li{padding:10px 0 10px 18px;position:relative;border-bottom:1px dashed var(--line)}
+  .about-list li::before{content:"";position:absolute;left:0;top:22px;width:7px;height:7px;border-radius:50%;background:var(--accent-soft)}
+  .about-list li:last-child{border-bottom:none}
+
+  /* ===== Timeline ===== */
+  .timeline{display:grid;grid-template-columns:150px 26px 1fr;row-gap:26px}
+  .tl-time{font-size:13px;color:var(--muted);padding-top:3px}
+  .tl-axis{position:relative;display:flex;justify-content:center}
+  .tl-axis::before{content:"";position:absolute;top:8px;bottom:-22px;width:1px;background:var(--line)}
+  .tl-item:last-child .tl-axis::before{display:none}
+  .tl-dot{width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--accent);margin-top:7px;z-index:1}
+  .tl-body h3{font-family:var(--serif);font-size:16.5px;font-weight:600}
+  .tl-body .en{font-size:12.5px;color:var(--faint);margin-top:2px}
+  .tl-body p{font-size:14px;color:var(--muted);margin-top:6px}
+
+  /* ===== Results ===== */
+  .result-list{list-style:none}
+  .result-list li{padding:14px 0;border-bottom:1px solid var(--line)}
+  .result-list li:last-child{border-bottom:none}
+  .metric{font-weight:500;color:var(--accent)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .tag{font-size:12.5px;color:var(--muted);background:var(--paper);border:1px solid var(--line);padding:4px 12px;border-radius:999px}
+
+  /* ===== Coaching ===== */
+  .coaching-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+  .coaching-card{background:var(--paper);border:1px solid var(--line);padding:18px 20px;border-radius:3px}
+  .coaching-card h3{font-family:var(--serif);font-size:16px;margin-bottom:8px}
+  .coaching-card .price-free{color:var(--sage);font-size:13px;font-weight:500}
+  .coaching-card ul{margin:8px 0 0 18px;font-size:13.5px;color:var(--muted)}
+  .note{font-size:12.5px;color:var(--faint);margin-top:14px}
+  .topic-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+  .progress{font-size:14px;color:var(--muted);margin-top:10px}
+  .progress b{color:var(--ink);font-weight:500}
+
+  /* ===== Growth ===== */
+  .growth-list{list-style:none}
+  .growth-list li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .growth-list li:last-child{border-bottom:none}
+  .g-years{font-family:var(--serif);font-size:18px;color:var(--accent);padding-top:2px}
+  .g-body h3{font-size:15px;font-weight:500}
+  .g-body p{font-size:13.5px;color:var(--muted);margin-top:4px}
+
+  /* ===== Contact ===== */
+  .contact-list{list-style:none}
+  .contact-list li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .contact-list li:last-child{border-bottom:none}
+  .contact-list svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:1.5;margin-top:4px}
+  .contact-list .c-label{font-size:14px;font-weight:500}
+  .contact-list .c-value{font-size:13.5px;color:var(--muted)}
+  .contact-list a{color:var(--accent);text-decoration:none}
+  .contact-list a:hover{text-decoration:underline}
+  .contact-qrs{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+  .contact-qr{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px;width:138px;text-align:center}
+  .contact-qr img{width:100%;height:auto;border-radius:3px;display:block}
+  .contact-qr .qr-caption{font-size:11.5px;color:var(--faint);margin-top:6px;line-height:1.5}
+
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+
+  /* ===== Responsive ===== */
+  @media (max-width:720px){
+    .wrap{padding:0 20px 64px}
+    .hero-grid{grid-template-columns:1fr;gap:22px}
+    .avatar{width:108px;height:108px}
+    .hero h1{font-size:32px}
+    .timeline{grid-template-columns:34px 1fr;row-gap:22px}
+    .tl-time{grid-column:2;font-size:12.5px}
+    .tl-axis{grid-row:span 2}
+    .coaching-grid{grid-template-columns:1fr}
+    .growth-list li{grid-template-columns:1fr;gap:4px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-brand">Taylor</span>
+    <a href="#about">关于</a>
+    <a href="#timeline">履历</a>
+    <a href="#results">成果与专长</a>
+    <a href="#coaching">对话</a>
+    <a href="#growth">成长</a>
+    <a href="#contact">联系</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ===== Hero ===== -->
+  <header class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <h1>Taylor</h1>
+        <div class="role">电商治理 · 跨境商家 Mentor · ICF 教练学习者</div>
+        <div class="role-en">E-commerce Governance · Cross-border Seller Mentor · Coaching in Practice</div>
+        <div class="status">
+          <p>字节跳动电商治理，覆盖商品 / 商家 / 内容三个方向；此前 1.5 年亚马逊跨境商家支持与 Mentor。</p>
+          <p>ICF Level 2 课程已完成，教练实践小时积累中；RYT200 进修中。</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="#timeline">查看履历</a>
+          <a class="btn" href="#contact">联系合作</a>
+        </div>
+      </div>
+      <div class="avatar">
+        <img src="assets/avatar.jpg" alt="Taylor 履历照">
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== About ===== -->
+  <section id="about">
+    <h2 class="sec-title">关于<span class="en">About</span></h2>
+    <ul class="about-list">
+      <li>近 7 年互联网运营与治理经历：从教育行业用户运营起步（含 1 年带领 13 人团队），近 5 年深耕电商治理，依次负责商品、商家、内容方向，关注策略规则、流程产品化与跨部门协作效率。</li>
+      <li>1.5 年亚马逊跨境商家支持与 Mentor 经历，理解商家从入驻、合规到经营的完整链路；目前以 Mentor 身份继续支持跨境商家与职场成长对话。</li>
+      <li>以教练视角做治理与协作：完成 ICF Level 2 课程并持续积累教练实践小时；长期保持瑜伽（5 年）与普拉提（2 年）练习，把稳定、倾听与长期主义带进日常工作。</li>
+    </ul>
+  </section>
+
+  <!-- ===== Timeline ===== -->
+  <section id="timeline">
+    <h2 class="sec-title">履历时间线<span class="en">Experience</span></h2>
+    <div class="timeline">
+
+      <div class="tl-time">2018.06 – 2020.03</div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <h3>亚马逊 · 跨境商家支持 / Mentor（1.5 年）</h3>
+        <div class="en">Amazon marketplace · Seller support &amp; mentor, 1.5 years</div>
+        <p>面向跨境商家提供经营支持与成长辅导，理解平台规则与商家实际经营的衔接。</p>
+      </div>
+
+      <div class="tl-time">2020.04 – 2021.01</div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <h3>字节跳动 · 教育行业用户运营（约 9 个月）</h3>
+        <div class="en">User operations, education vertical · about 9 months</div>
+        <p>一线用户运营，熟悉用户生命周期与运营流程搭建。</p>
+      </div>
+
+      <div class="tl-time">2021.01 – 2022.01</div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <h3>字节跳动 · 教育用户运营 Leader（1 年）</h3>
+        <div class="en">Leading a 13-member operations team, 1 year</div>
+        <p>带领 13 人运营团队，负责目标拆解、流程协作与人员带教。</p>
+      </div>
+
+      <div class="tl-time">2022.02 – 2024.02</div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <h3>电商治理 · 商品方向（2 年）</h3>
+        <div class="en">Product-side governance: review strategy, rules and processes</div>
+        <p>商品审核策略与规则输出、审核流程产品化推动、大促商品稳定性保障。</p>
+      </div>
+
+      <div class="tl-time">2024.03 – 2025.09</div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <h3>电商治理 · 商家方向（1.5 年）</h3>
+        <div class="en">Merchant governance: KYB / KYC and compliance operations</div>
+        <p>商家资质验证与合规治理，推动企业信息接口与审核界面协同优化。</p>
+      </div>
+
+      <div class="tl-time">2025.10 – 至今</div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <h3>电商治理 · 内容方向</h3>
+        <div class="en">Content governance: AI-generated content review strategy</div>
+        <p>AI 生成内容审核策略沉淀，以 prompt 与 workflow 方式提升策略覆盖与处理效率。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== Results ===== -->
+  <section id="results">
+    <h2 class="sec-title">成果与专长<span class="en">Results &amp; Strengths</span></h2>
+    <ul class="result-list">
+      <li>
+        <span class="metric">审核效率提升：</span>推动专审违规队列搭建、审核结果复用、驳回标签等产品功能落地，单任务节省约 10 秒处理时长；商品审核整体效率提升约 <span class="metric">5%–10%</span>。
+      </li>
+      <li>
+        <span class="metric">商家验证提效：</span>引入企业信息 API 并迭代审核界面，KYB / KYC 平均处理时长由 <span class="metric">120 秒降至 58 秒</span>，年度人力成本优化达百万级量级。
+      </li>
+      <li>
+        <span class="metric">策略产品化：</span>基于商品治理处罚框架输出审核策略与规则，沉淀流程化文档与产品化方案，提升跨部门协作与审核运营效率。
+      </li>
+      <li>
+        <span class="metric">大促稳定性：</span>承担批量加白预审核、行业 oncall 答疑与申诉规则维护，保障大促商品经营不受审核流程影响，商品初审一通率稳定在 <span class="metric">70% 以上</span>。
+      </li>
+      <li>
+        <span class="metric">AI 内容治理：</span>通过 prompt 与 workflow 策略沉淀，覆盖约 <span class="metric">95%</span> 的 AI 审核工单，策略化处理占比行业量级领先。
+      </li>
+    </ul>
+    <div class="tags">
+      <span class="tag">商品治理</span>
+      <span class="tag">商家治理</span>
+      <span class="tag">内容治理</span>
+      <span class="tag">审核策略与规则</span>
+      <span class="tag">流程产品化</span>
+      <span class="tag">KYB / KYC 协同</span>
+      <span class="tag">AI 提效 · Prompt / Workflow</span>
+      <span class="tag">团队管理（13 人）</span>
+      <span class="tag">跨境商家 Mentor</span>
+    </div>
+  </section>
+
+  <!-- ===== Coaching ===== -->
+  <section id="coaching">
+    <h2 class="sec-title">对话招募<span class="en">Coaching Practice</span></h2>
+    <p class="lead muted">以教练式对话陪伴成长，议题聚焦：</p>
+    <div class="topic-row">
+      <span class="tag">亲子关系</span>
+      <span class="tag">职场适应</span>
+      <span class="tag">择业困惑</span>
+    </div>
+    <div class="coaching-grid">
+      <div class="coaching-card">
+        <h3>首次公益对话</h3>
+        <div class="price-free">30 分钟 · 线上 · 公益性质</div>
+        <ul>
+          <li>一次聚焦议题的教练式倾听与梳理</li>
+          <li>适合想先了解对话方式的朋友，经飞书表单或微信预约</li>
+        </ul>
+      </div>
+      <div class="coaching-card">
+        <h3>长期成长对话</h3>
+        <div class="price-free">持续陪伴 · 安排通过微信沟通确认</div>
+        <ul>
+          <li>围绕同一议题持续陪伴与行动跟进</li>
+          <li>具体安排在首次公益对话后经微信沟通确认</li>
+        </ul>
+      </div>
+    </div>
+    <p class="progress">认证进度：<b>ICF Level 2 课程已完成</b>，教练实践小时积累中（目标累计 100 小时，用于认证路径实践）；<b>RYT200 进修中</b>。</p>
+    <p class="note">说明：对话为成长支持性质，不构成心理咨询或医疗建议；利用业余时间开展，与本职工作无关。</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#contact">预约公益对话</a>
+    </div>
+  </section>
+
+  <!-- ===== Growth ===== -->
+  <section id="growth">
+    <h2 class="sec-title">成长记录<span class="en">Practice &amp; Learning</span></h2>
+    <ul class="growth-list">
+      <li>
+        <div class="g-years">5 年</div>
+        <div class="g-body">
+          <h3>瑜伽练习</h3>
+          <p>长期规律练习，RYT200 师资课程进修中；关注身体觉察与稳定节奏。</p>
+        </div>
+      </li>
+      <li>
+        <div class="g-years">2 年</div>
+        <div class="g-body">
+          <h3>普拉提练习</h3>
+          <p>侧重核心控制与体态管理，作为瑜伽练习的互补。</p>
+        </div>
+      </li>
+      <li>
+        <div class="g-years">进行中</div>
+        <div class="g-body">
+          <h3>教练与身心学习</h3>
+          <p>ICF Level 2 完成、PCC 路径实践小时积累中；持续记录练习与对话中的反思。</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact">
+    <h2 class="sec-title">联系<span class="en">Contact</span></h2>
+    <ul class="contact-list">
+      <li>
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <div>
+          <div class="c-label">邮箱</div>
+          <div class="c-value"><a href="mailto:467728532@qq.com">467728532@qq.com</a>　合作与履历沟通首选渠道</div>
+        </div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 0-4.5 7.8L18 21l-.8-3.2A9 9 0 0 0 21 12z"/><path d="M8 11h8M8 14h5"/></svg>
+        <div>
+          <div class="c-label">微信 · 微信号 AikkG99</div>
+          <div class="c-value">公益对话预约与长期成长沟通；可搜索微信号添加，或扫码：</div>
+          <div class="contact-qrs">
+            <div class="contact-qr">
+              <img src="assets/wechat-qr.png" alt="微信二维码">
+              <div class="qr-caption">扫码添加微信 · Taylor</div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <div>
+          <div class="c-label">飞书预约表单 <span class="placeholder">（表单链接待补充，暂留空）</span></div>
+          <div class="c-value">表单上线前可先通过微信预约；提交议题与方便时段后回复确认。</div>
+        </div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+        <div>
+          <div class="c-label">小红书 · 清平调</div>
+          <div class="c-value">小红书号 999539798；练习记录与日常思考分享，扫码关注：</div>
+          <div class="contact-qrs">
+            <div class="contact-qr">
+              <img src="assets/xhs-qr.png" alt="小红书二维码">
+              <div class="qr-caption">扫码关注小红书 · 清平调</div>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> Taylor · 个人简历与成长记录站点。页面内容为个人观点，与任职机构无关；教练对话为业余实践。</p>
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
